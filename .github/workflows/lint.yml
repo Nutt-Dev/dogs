@@ -1,0 +1,33 @@
+name: Check HTML, CSS, JS
+
+# ทำงานทุกครั้งที่มีการ Push ขึ้นกิ่ง dev หรือ main
+on:
+  push:
+    branches: [ "dev", "main" ]
+
+jobs:
+  lint-code:
+    runs-on: ubuntu-latest
+
+    steps:
+      # 1. ดึงโค้ดล่าสุดจาก Repository
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      # 2. ติดตั้ง Node.js เพื่อใช้รันตัวตรวจโค้ด
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      # 3. ตรวจเช็กไฟล์ HTML
+      - name: Lint HTML
+        run: npx --yes htmlhint index.html
+
+      # 4. ตรวจเช็กไฟล์ CSS
+      - name: Lint CSS
+        run: npx --yes stylelint "assets/css/*.css" --config-basedir $(npm root -g) || npx --yes stylelint "assets/css/*.css" --allow-empty-input --custom-syntax postcss
+
+      # 5. ตรวจเช็กความถูกต้องเบื้องต้น (Syntax) ของไฟล์ JS
+      - name: Check JS Syntax
+        run: node --check assets/js/app.js
