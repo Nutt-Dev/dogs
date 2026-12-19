@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h2>สุ่มรูปน้องหมาด้วย JavaScript</h2>
+    <button id="btn-load">โหลดรูปใหม่</button>
+    <br><br>
+    <div id="result">กำลังรอโหลด...</div>
+
+    <script>
+        
+        const button = document.getElementById('btn-load');
+        const resultDiv = document.getElementById('result');
+
+        async function fetchDogImage() {
+            resultDiv.innerHTML = 'กำลังโหลดนะครับ...';
+            resultDiv.style.color = 'red';
+            
+            try{
+                // 1. ยิง Request ไปที่ API
+                const response1 = await fetch ('https://dog.ceo/api/breeds/image/random');
+                // 2. แปลงข้อมูลที่ได้รับเป็น JSON
+                const data = await response1.json();
+                // 3. นำข้อมูลไปแสดงผลบนหน้าเว็บ
+                resultDiv.innerHTML =`<img src="${data.message}" width="400" alt="dog">`;
+            } catch (error) {
+                resultDiv.innerHTML = 'เกิดข้อผิดพลาดในการโหลดข้อมูล';
+                console.error(error);
+            }
+        }
+        button.addEventListener('click',fetchDogImage);
+
+    </script>
+    
+</body>
+</html>
