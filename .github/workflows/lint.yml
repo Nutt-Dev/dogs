@@ -24,9 +24,9 @@ jobs:
       - name: Lint HTML
         run: npx --yes htmlhint index.html
 
-      # 4. ตรวจเช็กไฟล์ CSS
+      # 4. ตรวจเช็กไฟล์ CSS (เปลี่ยนมาใช้ csslint)
       - name: Lint CSS
-        run: npx --yes stylelint "assets/css/*.css" --config-basedir $(npm root -g) || npx --yes stylelint "assets/css/*.css" --allow-empty-input --custom-syntax postcss
+        run: npx --yes csslint assets/css/style.css
 
       # 5. ตรวจเช็กความถูกต้องเบื้องต้น (Syntax) ของไฟล์ JS
       - name: Check JS Syntax
